@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal portfolio of a developer.">
+  <title>Aniket | Developer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #18211f;
+      --muted: #697571;
+      --green: #477d68;
+      --pale: #edf3ef;
+      --line: #e5ebe7;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0; background: #fbfcfb; color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { text-decoration: none; }
+    .navbar { background: rgba(251,252,251,.94); border-bottom: 1px solid var(--line); }
+    .navbar-brand { color: var(--ink); font-weight: 750; letter-spacing: -.6px; }
+    .navbar-brand span { color: var(--green); }
+    .nav-link { color: #58645f !important; font-size: .92rem; }
+    .nav-link:hover { color: var(--green) !important; }
+    .hero { padding: 145px 0 105px; }
+    .hero-label { color: var(--green); font-size: .8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1.08; letter-spacing: -2.8px; font-weight: 750; max-width: 720px; }
+    h1 span, .accent { color: var(--green); }
+    .hero-text { max-width: 580px; color: var(--muted); font-size: 1.08rem; }
+    .btn-main { background: var(--green); color: #fff; border: 1px solid var(--green); padding: 11px 19px; border-radius: 6px; font-weight: 600; }
+    .btn-main:hover { background: #386653; color: #fff; }
+    .btn-plain { color: var(--ink); border: 1px solid #d7e0da; padding: 11px 19px; border-radius: 6px; font-weight: 600; }
+    .btn-plain:hover { background: var(--pale); color: var(--ink); }
+    .intro-card { background: var(--pale); border: 1px solid #e0eae3; border-radius: 18px; padding: 34px; max-width: 330px; margin-left: auto; }
+    .initials { width: 88px; height: 88px; display: grid; place-items: center; background: #d8e7dd; color: var(--green); border-radius: 50%; font-size: 2rem; font-weight: 750; margin-bottom: 22px; }
+    .intro-card h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .intro-card p { color: var(--muted); margin: 0; }
+    .socials { display: flex; gap: 17px; margin-top: 23px; }
+    .socials a { color: #58645f; font-size: 1.15rem; }
+    .socials a:hover { color: var(--green); }
+    .section { padding: 82px 0; }
+    .section-soft { background: #f3f7f4; }
+    .kicker { color: var(--green); text-transform: uppercase; letter-spacing: 1.5px; font-size: .75rem; font-weight: 750; margin-bottom: 10px; }
+    .section-title { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -1.5px; font-weight: 730; margin-bottom: 16px; }
+    .section-copy { color: var(--muted); max-width: 650px; }
+    .skill { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 17px 19px; height: 100%; font-weight: 600; }
+    .skill i { color: var(--green); margin-right: 10px; }
+    .project { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 25px; height: 100%; transition: border-color .2s, transform .2s; }
+    .project:hover { border-color: #a9c5b4; transform: translateY(-3px); }
+    .project-icon { width: 43px; height: 43px; display: grid; place-items: center; background: var(--pale); color: var(--green); border-radius: 9px; font-size: 1.25rem; margin-bottom: 20px; }
+    .project h3 { font-size: 1.15rem; font-weight: 700; }
+    .project p { color: var(--muted); font-size: .92rem; }
+    .project a { color: var(--green); font-weight: 650; font-size: .88rem; }
+    .contact-box { background: var(--ink); color: #fff; border-radius: 14px; padding: clamp(28px, 5vw, 52px); }
+    .contact-box p { color: #c4cfca; max-width: 540px; }
+    .contact-box .kicker { color: #a6d0b8; }
+    footer { padding: 25px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+    footer a { color: var(--green); }
+    :focus-visible { outline: 3px solid #79a88f; outline-offset: 3px; }
+    @media (max-width: 767px) {
+      .hero { padding: 120px 0 75px; }
+      h1 { letter-spacing: -1.8px; }
+      .intro-card { margin: 20px 0 0; max-width: 100%; }
+      .section { padding: 65px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Aniket<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation" aria-controls="navMenu" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-8">
+            <p class="hero-label mb-3">Hello, I'm a developer</p>
+            <h1>I build things for the <span>web.</span></h1>
+            <p class="hero-text mt-4">I'm Aniket, a developer who enjoys creating simple, useful, and thoughtful digital experiences. I turn ideas into clean and responsive websites.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#projects" class="btn btn-main">View my work <i class="bi bi-arrow-up-right ms-1"></i></a>
+              <a href="#contact" class="btn btn-plain">Get in touch</a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="intro-card">
+              <div class="initials">YN</div>
+              <h2>Aniket</h2>
+              <p>Web Developer</p>
+              <div class="socials">
+                <a href="https://github.com/aniket0103-cse" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
+                <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
+                <a href="mailto:anisingh2k8@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="about">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-4"><p class="kicker">01 / About</p><h2 class="section-title">A bit about me.</h2></div>
+          <div class="col-lg-8">
+            <p class="section-copy mb-3">I'm a developer interested in building accessible, responsive, and easy-to-use websites. I enjoy learning new technologies, solving problems, and improving my work one project at a time.</p>
+            <p class="section-copy mb-0">My goal is to write good code, keep learning, and create digital experiences that make a difference. Add your own background and story here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <p class="kicker">02 / Skills</p>
+        <h2 class="section-title">Tools I work with.</h2>
+        <p class="section-copy mb-4">A selection of technologies and skills. Edit this list to match your experience.</p>
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg-3"><div class="skill"><i class="bi bi-filetype-html"></i>HTML5</div></div>
+          <div class="col-6 col-md-4 col-lg-3"><div class="skill"><i class="bi bi-filetype-css"></i>CSS3</div></div>
+          <div class="col-6 col-md-4 col-lg-3"><div class="skill"><i class="bi bi-filetype-js"></i>JavaScript</div></div>
+          <div class="col-6 col-md-4 col-lg-3"><div class="skill"><i class="bi bi-bootstrap"></i>Bootstrap</div></div>
+          <div class="col-6 col-md-4 col-lg-3"><div class="skill"><i class="bi bi-git"></i>Git</div></div>
+          <div class="col-6 col-md-4 col-lg-3"><div class="skill"><i class="bi bi-github"></i>GitHub</div></div>
+          <div class="col-6 col-md-4 col-lg-3"><div class="skill"><i class="bi bi-phone"></i>Responsive Design</div></div>
+          <div class="col-6 col-md-4 col-lg-3"><div class="skill"><i class="bi bi-lightbulb"></i>Problem Solving</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="projects">
+      <div class="container">
+        <p class="kicker">03 / Projects</p>
+        <h2 class="section-title">A few things I've built.</h2>
+        <p class="section-copy mb-4">Replace these examples with links and details for your real projects.</p>
+        <div class="row g-3">
+          <div class="col-md-4"><article class="project"><div class="project-icon"><i class="bi bi-window"></i></div><h3>Personal Portfolio</h3><p>A simple website to introduce myself and showcase my work.</p><a href="#contact">Project details <i class="bi bi-arrow-up-right"></i></a></article></div>
+          <div class="col-md-4"><article class="project"><div class="project-icon"><i class="bi bi-cart"></i></div><h3>Online Store</h3><p>A responsive storefront concept with product listings and a clean layout.</p><a href="#contact">Project details <i class="bi bi-arrow-up-right"></i></a></article></div>
+          <div class="col-md-4"><article class="project"><div class="project-icon"><i class="bi bi-check2-square"></i></div><h3>Task Manager</h3><p>A small productivity app concept for organizing everyday tasks.</p><a href="#contact">Project details <i class="bi bi-arrow-up-right"></i></a></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <p class="kicker">04 / Contact</p>
+          <h2 class="section-title mb-3">Let's work together.</h2>
+          <p>If you have a project, an opportunity, or just want to connect, feel free to send me a message.</p>
+          <a class="btn btn-light mt-2" href="mailto:anisingh2k8@gmail.com">anisingh2k8@gmail.com <i class="bi bi-arrow-up-right ms-1"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© <span id="year"></span> Aniket</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
